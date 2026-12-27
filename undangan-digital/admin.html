@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Admin undangan</title>
+<link rel="preload" href="/aset/font/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admin.css">
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<p id="memuat">Memuat halaman admin.</p>
+
+<main id="pintu" hidden>
+  <form id="formPintu">
+    <h1></h1><p id="ketPintu"></p>
+    <label>Kata sandi<input name="sandi" type="password" required minlength="8" maxlength="200"></label>
+    <label id="ulang">Ulangi kata sandi<input name="ulang" type="password" maxlength="200" autocomplete="new-password"></label>
+    <p class="salah" role="alert"></p><button class="utama"></button>
+  </form>
+</main>
+
+<div id="meja" hidden>
+  <header id="atas">
+    <a id="kembali" href="/admin">Semua undangan</a>
+    <h1 id="judul">Admin</h1>
+    <div role="tablist" aria-label="Bagian admin">
+      <button role="tab" id="t-isi" aria-controls="isi" aria-selected="true">Isi undangan</button>
+      <button role="tab" id="t-tamu" aria-controls="tamu" aria-selected="false" tabindex="-1">Tamu</button>
+      <button role="tab" id="t-ucapan" aria-controls="ucapan" aria-selected="false" tabindex="-1">Jawaban dan ucapan</button>
+    </div>
+    <div id="akun"><button class="polos" id="bSandi">Ganti sandi</button><button class="polos" id="bKeluar">Keluar</button></div>
+  </header>
+
+  <section id="rak" aria-labelledby="judulRak" hidden>
+    <div class="kepala"><div><h2 id="judulRak"></h2><p class="ket">Setiap pasangan punya isi, daftar tamu, tautan, dan ucapan sendiri.</p></div><button type="button" class="utama" id="bBaru">Buat undangan baru</button></div>
+    <label id="cariRak">Cari nama mempelai atau tempat<input type="search"></label>
+    <ul id="barisRak"></ul>
+    <div id="google" hidden><div><h3>Salinan di Google Sheets</h3><p class="ket" id="ketGoogle"></p><p class="salah" id="salahGoogle"></p></div><button type="button" id="bGoogle"></button></div>
+  </section>
+
+  <section role="tabpanel" id="isi" aria-labelledby="t-isi">
+    <nav id="indeks" aria-label="Bagian isi undangan"></nav>
+    <form id="formIsi" autocomplete="off">
+      <p id="siap" role="status"></p>
+      <section id="s-venue"><h2>Venue</h2><p class="ket">Pilih tempat yang dijelajahi tamu. Isi undangan tetap sama.</p>
+        <fieldset id="venue"><legend class="luput">Pilihan venue</legend>
+          <label><img src="/aset/venue-taman.jpg" width="640" height="420" alt="Taman senja dengan paviliun di tengah kolam, lentera, dan pepohonan"><input type="radio" name="venue" value="taman" data-p="venue"><span><b>Outdoor, taman kolam</b>Pelaminan di tengah kolam, tamu lewat jembatan</span></label>
+          <label><img src="/aset/venue-kebun.jpg" width="640" height="420" alt="Halaman rumput dengan pelaminan kayu di ujung jalan batu dan barisan kursi tamu"><input type="radio" name="venue" value="kebun" data-p="venue"><span><b>Outdoor, pesta kebun</b>Pelaminan di halaman rumput, tanpa kolam</span></label>
+          <label><img src="/aset/venue-gedung.jpg" width="640" height="420" alt="Ruang resepsi dengan pelaminan, karpet, dan meja tamu"><input type="radio" name="venue" value="gedung" data-p="venue"><span><b>Indoor, gedung</b>Pelaminan di ruang resepsi dengan karpet dan meja bundar</span></label>
+        </fieldset>
+      </section>
+      <section id="s-waktu"><h2>Waktu</h2><p class="ket">Pilih suasana cahaya di venue. Ini hanya mengubah tampilan, bukan jam acara. Berlaku di semua venue. Gambar di bawah memakai taman kolam.</p>
+        <fieldset id="waktu"><legend class="luput">Pilihan waktu</legend></fieldset></section>
+      <section id="s-bunga"><h2>Tema bunga</h2><p class="ket">Setiap tema punya jenis bunga, warna, dan susunan sendiri di pelaminan, lorong, meja, photobox, dan kebun. Warna dinding, karpet, dan taplak gedung ikut berganti. Berlaku di semua venue. Gambar di bawah memakai gedung.</p>
+        <fieldset id="bunga"><legend class="luput">Pilihan tema bunga</legend></fieldset>
+        <p class="ket">Kalau Anda juga memilih dekorasi adat, pelaminannya mengikuti adat. Bunga di sekelilingnya mengikuti tema ini.</p></section>
+      <section id="s-adat"><h2>Dekorasi adat</h2><p class="ket">Pilih suku untuk pelaminan, hiasan, dan busana tokoh mempelai. Berlaku di semua venue. Gambar di bawah memakai gedung.</p>
+        <fieldset id="adat"><legend class="luput">Pilihan dekorasi adat</legend></fieldset>
+        <p class="ket">Bentuknya disederhanakan menjadi gambar kartun. Untuk pakem adat yang lengkap, tanyakan kepada sesepuh atau perias keluarga.</p>
+      </section>
+      <section id="s-karakter"><h2>Karakter mempelai</h2><p class="ket">Busananya mengikuti dekorasi adat yang dipilih di atas. Pilihan di sini langsung terlihat pada gambar.</p>
+        <figure id="lihatKarakter"><canvas tabindex="0" role="img" aria-label="Pratinjau kedua mempelai. Geser atau tekan panah kiri dan kanan untuk memutar."></canvas><figcaption><span id="ketKarakter">Geser untuk memutar.</span><button type="button" class="polos" id="depanKarakter">Hadap depan</button><button type="button" class="polos" id="dekatKarakter" aria-pressed="false">Lihat wajah</button></figcaption></figure>
+        <div class="dua">
+          <div class="tumpuk"><h3>Pria</h3><fieldset class="warna" data-karakter="kulit" data-k="karakter.pria.kulit"><legend>Warna kulit</legend></fieldset><fieldset class="keping" data-karakter="rambutPria" data-k="karakter.pria.rambut"><legend>Model rambut</legend></fieldset></div>
+          <div class="tumpuk"><h3>Wanita</h3><fieldset class="warna" data-karakter="kulit" data-k="karakter.wanita.kulit"><legend>Warna kulit</legend></fieldset><fieldset class="keping" data-karakter="kerudung" data-k="karakter.wanita.kerudung"><legend>Kerudung</legend></fieldset><fieldset class="warna" data-karakter="warna" data-k="karakter.wanita.warna"><legend>Warna kerudung</legend></fieldset><fieldset class="keping" data-karakter="rambutWanita" data-k="karakter.wanita.rambut"><legend>Model rambut</legend></fieldset></div>
+        </div>
+      </section>
+      <section id="s-mempelai"><h2>Mempelai</h2>
+        <div class="dua">
+          <fieldset><legend>Mempelai pria</legend>
+            <label>Nama panggilan<input data-p="mempelai.pria.panggilan" maxlength="30"></label>
+            <label>Nama lengkap<input data-p="mempelai.pria.lengkap" maxlength="100"></label>
+            <label>Orang tua<input data-p="mempelai.pria.orangTua" maxlength="160" placeholder="Putra dari Bapak ... dan Ibu ..."></label></fieldset>
+          <fieldset><legend>Mempelai wanita</legend>
+            <label>Nama panggilan<input data-p="mempelai.wanita.panggilan" maxlength="30"></label>
+            <label>Nama lengkap<input data-p="mempelai.wanita.lengkap" maxlength="100"></label>
+            <label>Orang tua<input data-p="mempelai.wanita.orangTua" maxlength="160" placeholder="Putri dari Bapak ... dan Ibu ..."></label></fieldset>
+        </div>
+        <label>Kalimat pembuka<textarea data-p="mempelai.pembuka" rows="3" maxlength="500"></textarea></label>
+        <div class="unggah"><h3>Foto berdua</h3><p class="ket">Kalau kosong, undangan memakai gambar tokoh di venue.</p><div id="foto"></div></div>
+      </section>
+      <section id="s-bacaan"><h2>Bacaan dan doa</h2><p class="ket">Pilih agama, bacaannya terisi sendiri. Bacaan pertama tampil di atas nama mempelai. Bacaan kedua dibacakan Pak Surya dan punya tempat sendiri di Daftar isi. Yang kosong tidak ditampilkan.</p>
+        <label class="sebelah">Agama mempelai<select id="agama"></select></label>
+        <div class="dua" id="isiBacaan">
+          <fieldset><legend>Bacaan pertama</legend>
+            <label data-arab>Teks Arab<textarea data-p="bacaan.isi.0.arab" rows="3" maxlength="1200" lang="ar" dir="rtl"></textarea></label>
+            <label>Cara baca atau teks asli<textarea data-p="bacaan.isi.0.latin" rows="3" maxlength="1200"></textarea></label>
+            <label>Arti atau isi bacaan<textarea data-p="bacaan.isi.0.teks" rows="5" maxlength="1500"></textarea></label>
+            <label>Sumber<input data-p="bacaan.isi.0.sumber" maxlength="120" placeholder="Nama kitab, pasal, dan ayat"></label></fieldset>
+          <fieldset><legend>Doa yang dibacakan Pak Surya</legend>
+            <label data-arab>Teks Arab<textarea data-p="bacaan.isi.1.arab" rows="3" maxlength="1200" lang="ar" dir="rtl"></textarea></label>
+            <label>Cara baca atau teks asli<textarea data-p="bacaan.isi.1.latin" rows="3" maxlength="1200"></textarea></label>
+            <label>Arti atau isi bacaan<textarea data-p="bacaan.isi.1.teks" rows="5" maxlength="1500"></textarea></label>
+            <label>Sumber<input data-p="bacaan.isi.1.sumber" maxlength="120" placeholder="Nama kitab, pasal, dan ayat"></label></fieldset>
+        </div>
+      </section>
+      <section id="s-acara"><h2>Acara</h2><p class="ket">Tampil di papan pengumuman dekat pintu masuk dan di bagian Tanggal dan lokasi.</p>
+        <div class="baris4">
+          <label>Tanggal<input type="date" data-p="acara.tanggal"></label>
+          <label>Jam mulai<input type="time" data-p="acara.jamMulai"></label>
+          <label>Jam selesai<input type="time" data-p="acara.jamSelesai"></label>
+          <label>Zona waktu<select data-p="acara.zona"><option>WIB</option><option>WITA</option><option>WIT</option></select></label>
+        </div>
+        <label>Nama tempat<input data-p="acara.tempat" maxlength="120"></label>
+        <label>Alamat<textarea data-p="acara.alamat" rows="2" maxlength="300"></textarea></label>
+        <label>Tautan Google Maps<input type="url" data-p="acara.peta" maxlength="600" placeholder="https://maps.app.goo.gl/..."><span class="ket">Boleh kosong. Peta akan dicari dari nama tempat dan alamat.</span></label>
+      </section>
+      <section id="s-rundown"><h2>Susunan acara</h2><p class="ket">Tiga acara pertama juga tertulis di papan susunan acara dekat pintu masuk.</p><div data-daftar="rundown"></div></section>
+      <section id="s-galeri"><h2>Galeri foto</h2><p class="ket">Paling banyak 40 foto. Empat foto pertama dipajang di venue.</p><div id="galeri"></div></section>
+      <section id="s-hadiah"><h2>Hadiah</h2>
+        <label>Pesan<textarea data-p="hadiah.pesan" rows="2" maxlength="400"></textarea></label>
+        <h3>Rekening</h3><div data-daftar="hadiah.rekening"></div>
+        <label>Alamat kirim kado<textarea data-p="hadiah.alamatKirim" rows="2" maxlength="300"></textarea></label>
+      </section>
+      <section id="s-cerita"><h2>Cerita mempelai</h2><p class="ket">Dibuka lewat Pak Surya atau Daftar isi. Boleh kosong.</p><div data-daftar="cerita"></div></section>
+      <section id="s-musik"><h2>Lagu</h2><p class="ket">Kalau kosong, undangan memakai musik bawaan. Unggah lagu yang memang boleh kamu pakai.</p><div id="musik"></div></section>
+      <section id="s-taman"><h2>Sapaan tokoh</h2>
+        <label>Kedua mempelai, satu kalimat per baris<textarea data-p="percakapan.mempelai" data-baris rows="4"></textarea><span class="ket">Tulis {tamu} di tempat nama tamu harus muncul.</span></label>
+        <label>Pak Surya, pembaca doa<input data-p="percakapan.pakSurya" maxlength="90"><span class="ket">Kalau kalimat bawaan tidak diubah dan ada doa, ia berkata: Mari, kita doakan kedua mempelai.</span></label>
+        <label>Mbak Rani, pemandu<input data-p="percakapan.mbakRani" maxlength="90"></label>
+      </section>
+      <section id="s-pesan"><h2>Pesan pengantar</h2>
+        <label>Pesan untuk tautan pribadi<textarea data-p="pesanUndangan" rows="8" maxlength="1200"></textarea><span class="ket">{nama} diganti nama tamu, {tautan} diganti tautan pribadinya.</span></label>
+        <label>Pesan untuk tautan bersama<textarea data-p="pesanBersama" rows="7" maxlength="1200"></textarea><span class="ket">Dipakai kalau satu tautan dikirim ke banyak tamu. {tautan} diganti tautan bersama.</span></label>
+        <label class="pendek">Paling banyak berapa orang per undangan<input type="number" min="1" max="20" data-p="maksTamu"></label>
+      </section>
+      <div id="simpan"><p role="status"></p><button type="button" class="polos" id="bLihat">Buka pratinjau</button><button class="kunyit">Simpan</button></div>
+    </form>
+    <aside id="contoh" aria-label="Pratinjau undangan"></aside>
+  </section>
+
+  <section role="tabpanel" id="tamu" aria-labelledby="t-tamu" hidden>
+    <section id="bersama" aria-labelledby="judulBersama"><div><h2 id="judulBersama">Satu tautan untuk semua tamu</h2><p class="ket" id="ketBersama"></p></div><div id="alatBersama"></div></section>
+    <form id="formTamu"><div><h2>Tautan pribadi</h2><p class="ket">Untuk tamu yang namanya ingin kamu tulis sendiri.</p></div><label>Nama tamu, satu nama per baris<textarea name="nama" rows="4" required placeholder="Ibu Siti sekeluarga"></textarea></label><button class="utama">Tambah</button></form>
+    <div id="daftarTamu"><div id="catatanTamu"></div>
+      <div class="saring"><h2 id="jumlahTamu"></h2><label>Cari<input type="search" id="cari"></label><label>Tampilkan<select id="saring"><option value="">Semua tamu</option><option value="belum">Belum membuka</option><option value="diam">Belum menjawab</option><option value="hadir">Hadir</option><option value="tidak">Tidak hadir</option><option value="sendiri">Isi nama sendiri</option></select></label></div>
+      <ul id="barisTamu"></ul></div>
+  </section>
+
+  <section role="tabpanel" id="ucapan" aria-labelledby="t-ucapan" hidden>
+    <h2 id="ringkas"></h2><p id="rinci" class="ket"></p><div class="aksi" id="alatJawaban"></div><p id="ketSheet" class="ket"></p><p id="salahSheet" class="salah"></p>
+    <ul id="barisUcapan"></ul>
+  </section>
+</div>
+
+<dialog id="tanya" aria-labelledby="judulTanya"><form method="dialog"><h2 id="judulTanya"></h2><div id="isiTanya"></div><p class="salah" role="alert"></p><div class="aksi"><button type="button" value="batal" class="polos">Batal</button><button value="ya" class="utama" id="yaTanya"></button></div></form></dialog>
+<p id="kabar" role="status"></p>
+<noscript>Halaman admin memerlukan JavaScript.</noscript>
+</body>
+</html>

@@ -1,0 +1,309 @@
+{
+  "venue": [
+    {
+      "kunci": "taman",
+      "nama": "Taman kolam",
+      "ket": "Pelaminan di tengah kolam, tamu lewat jembatan"
+    },
+    {
+      "kunci": "kebun",
+      "nama": "Pesta kebun",
+      "ket": "Pelaminan di halaman rumput, tanpa kolam"
+    },
+    {
+      "kunci": "gedung",
+      "nama": "Gedung",
+      "ket": "Pelaminan di ruang resepsi dengan karpet dan meja bundar"
+    }
+  ],
+  "adat": [
+    {
+      "kunci": "",
+      "nama": "Tanpa adat",
+      "ket": "Dekorasi bawaan venue"
+    },
+    {
+      "kunci": "jawa",
+      "nama": "Jawa",
+      "ket": "Gebyok kayu ukir, janur kuning, dan kembar mayang"
+    },
+    {
+      "kunci": "sunda",
+      "nama": "Sunda",
+      "ket": "Pelaminan bambu, bunga cerah, sepasang janur, dan mahkota siger"
+    },
+    {
+      "kunci": "betawi",
+      "nama": "Betawi",
+      "ket": "Gigi balang, kembang kelapa, dan ondel-ondel"
+    },
+    {
+      "kunci": "minang",
+      "nama": "Minangkabau",
+      "ket": "Puncak gonjong, tirai bersulam emas, banta gadang, marawa, dan suntiang"
+    },
+    {
+      "kunci": "batak",
+      "nama": "Batak Toba",
+      "ket": "Bentuk rumah Bolon, ukiran gorga, dan kain ulos"
+    },
+    {
+      "kunci": "melayu",
+      "nama": "Melayu Riau",
+      "ket": "Pelaminan bertingkat, tabir belang, dan motif pucuk rebung"
+    },
+    {
+      "kunci": "palembang",
+      "nama": "Palembang",
+      "ket": "Merah dan emas, ukiran bunga, songket, dan puncak rumah limas"
+    },
+    {
+      "kunci": "lampung",
+      "nama": "Lampung",
+      "ket": "Siger emas, kain tapis, serta payung putih dan kuning"
+    },
+    {
+      "kunci": "aceh",
+      "nama": "Aceh",
+      "ket": "Sulaman kasab emas, motif pinto Aceh, dan meukeutop"
+    },
+    {
+      "kunci": "bali",
+      "nama": "Bali",
+      "ket": "Candi bentar, penjor, tedung, kain prada, dan kain poleng"
+    },
+    {
+      "kunci": "bugis",
+      "nama": "Bugis-Makassar",
+      "ket": "Walasuji dari anyaman bambu bermotif belah ketupat"
+    },
+    {
+      "kunci": "banjar",
+      "nama": "Banjar",
+      "ket": "Sulaman air guci dengan motif pucuk rebung"
+    },
+    {
+      "kunci": "dayak",
+      "nama": "Dayak Ngaju",
+      "ket": "Gerbang lawang sakepeng, benang berbunga, dan perisai talawang"
+    },
+    {
+      "kunci": "toraja",
+      "nama": "Toraja",
+      "ket": "Atap tongkonan dan ukiran matahari pa' barre allo"
+    }
+  ],
+  "bunga": [
+    {
+      "kunci": "",
+      "nama": "Putih klasik",
+      "ket": "Mawar, lili, dan hortensia putih dalam lengkung setangkup"
+    },
+    {
+      "kunci": "rustik",
+      "nama": "Rustik",
+      "ket": "Bunga matahari, mawar terakota, dan ilalang di peti kayu, disusun miring sebelah"
+    },
+    {
+      "kunci": "tropis",
+      "nama": "Tropis",
+      "ket": "Anturium merah dan daun monstera, disusun tinggi seperti kipas"
+    },
+    {
+      "kunci": "wisteria",
+      "nama": "Hujan wisteria",
+      "ket": "Untaian ungu dan merah muda yang menjuntai dari atas"
+    },
+    {
+      "kunci": "merah",
+      "nama": "Mawar merah",
+      "ket": "Dinding mawar, bola bunga di tiang emas, lilin, dan taburan kelopak"
+    },
+    {
+      "kunci": "padang",
+      "nama": "Padang bunga",
+      "ket": "Tulip, lavender, dan kosmos yang tumbuh dari lantai"
+    },
+    {
+      "kunci": "pastel",
+      "nama": "Peoni pastel",
+      "ket": "Peoni merah muda dan persik di lingkaran bulan sabit"
+    }
+  ],
+  "waktu": [
+    {
+      "kunci": "",
+      "nama": "Senja",
+      "ket": "Langit jingga di ujung sore, lampu mulai menyala"
+    },
+    {
+      "kunci": "siang",
+      "nama": "Siang cerah",
+      "ket": "Langit biru, rumput hijau terang, dan cahaya matahari"
+    },
+    {
+      "kunci": "malam",
+      "nama": "Malam penuh lampu",
+      "ket": "Bulan, bintang, untaian lampu, dan kunang-kunang"
+    }
+  ],
+  "karakter": {
+    "kulit": [
+      {
+        "kunci": "putih",
+        "nama": "Putih",
+        "warna": "#f4d3bb"
+      },
+      {
+        "kunci": "gading",
+        "nama": "Gading",
+        "warna": "#eac2a2"
+      },
+      {
+        "kunci": "langsat",
+        "nama": "Kuning langsat",
+        "warna": "#e2b48f"
+      },
+      {
+        "kunci": "sawo",
+        "nama": "Sawo matang",
+        "warna": "#cf9a72"
+      },
+      {
+        "kunci": "cokelat",
+        "nama": "Cokelat",
+        "warna": "#b47c55"
+      },
+      {
+        "kunci": "cokelattua",
+        "nama": "Cokelat tua",
+        "warna": "#8f5b3b"
+      },
+      {
+        "kunci": "gelap",
+        "nama": "Gelap",
+        "warna": "#663d27"
+      },
+      {
+        "kunci": "hitam",
+        "nama": "Hitam",
+        "warna": "#40261a"
+      }
+    ],
+    "rambutPria": [
+      {
+        "kunci": "",
+        "nama": "Rapi"
+      },
+      {
+        "kunci": "belah",
+        "nama": "Belah samping"
+      },
+      {
+        "kunci": "klimis",
+        "nama": "Klimis ke belakang"
+      },
+      {
+        "kunci": "jambul",
+        "nama": "Jambul"
+      },
+      {
+        "kunci": "cepak",
+        "nama": "Cepak"
+      },
+      {
+        "kunci": "ikal",
+        "nama": "Ikal"
+      },
+      {
+        "kunci": "gondrong",
+        "nama": "Gondrong"
+      }
+    ],
+    "rambutWanita": [
+      {
+        "kunci": "",
+        "nama": "Ikut busana"
+      },
+      {
+        "kunci": "terurai",
+        "nama": "Terurai lurus"
+      },
+      {
+        "kunci": "gelombang",
+        "nama": "Bergelombang"
+      },
+      {
+        "kunci": "bob",
+        "nama": "Pendek sebahu"
+      },
+      {
+        "kunci": "sanggul",
+        "nama": "Sanggul tinggi"
+      },
+      {
+        "kunci": "samping",
+        "nama": "Sanggul samping"
+      },
+      {
+        "kunci": "kepang",
+        "nama": "Kepang samping"
+      },
+      {
+        "kunci": "kuda",
+        "nama": "Ekor kuda"
+      }
+    ],
+    "kerudung": [
+      {
+        "kunci": "",
+        "nama": "Tanpa kerudung"
+      },
+      {
+        "kunci": "ya",
+        "nama": "Pakai kerudung"
+      }
+    ],
+    "warna": [
+      {
+        "kunci": "",
+        "nama": "Ikut busana"
+      },
+      {
+        "kunci": "gading",
+        "nama": "Putih gading",
+        "warna": "#f7efe0"
+      },
+      {
+        "kunci": "emas",
+        "nama": "Emas muda",
+        "warna": "#e6cf9d"
+      },
+      {
+        "kunci": "mawar",
+        "nama": "Merah muda",
+        "warna": "#dfa99f"
+      },
+      {
+        "kunci": "marun",
+        "nama": "Marun",
+        "warna": "#7f1f2b"
+      },
+      {
+        "kunci": "zamrud",
+        "nama": "Hijau zamrud",
+        "warna": "#1f5f4c"
+      },
+      {
+        "kunci": "biru",
+        "nama": "Biru tua",
+        "warna": "#2c4668"
+      },
+      {
+        "kunci": "hitam",
+        "nama": "Hitam",
+        "warna": "#232024"
+      }
+    ]
+  }
+}

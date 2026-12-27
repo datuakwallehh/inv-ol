@@ -1,0 +1,12 @@
+# Data tamu asli dan sandi admin: jangan pernah dikirim
+data/
+*.db
+*.db-shm
+*.db-wal
+.env*
+*.pem
+*.key
+*.log
+node_modules/
+.DS_Store
+.claude/
