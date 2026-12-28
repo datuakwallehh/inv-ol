@@ -1,25 +1,27 @@
-# Undangan Digital
+# Website jualan undangan digital
 
-Dua aplikasi dalam satu repo:
+Website untuk menjual undangan pernikahan 3D: galeri 945 pemandangan, pemilih tempat, adat, bunga, dan waktu, serta demo 3D yang bisa dicoba langsung.
 
-| Folder | Isi | Alamat di komputer sendiri |
-| --- | --- | --- |
-| `undangan-digital/` | Undangan pernikahan 3D dan halaman admin | http://localhost:4173 (admin: `/admin`) |
-| `undangan-jualan/app/` | Website jualan dengan foto dan demo tiap kombinasi | http://localhost:4190 |
+## Memasang di Vercel
 
-## Menjalankan
+1. Di Vercel, pilih **Add New > Project**, lalu impor repo ini.
+2. Jangan ubah pengaturan apa pun. Semuanya sudah ditulis di `vercel.json`.
+3. Tekan **Deploy**.
 
-Perlu [Node.js](https://nodejs.org) versi 22.16 atau lebih baru. Tidak ada paket lain yang perlu dipasang.
+Setiap perubahan di cabang `main` akan dipasang ulang otomatis.
+
+## Mengisi merek, WhatsApp, dan harga
+
+Ubah `setelan.json`, langsung dari GitHub pun bisa. Contoh bentuk isiannya ada di `PETUNJUK.md`. Selama nomor WhatsApp kosong, tombol pesan belum aktif.
+
+Kalau isinya salah ketik (kurang koma atau tanda kutip), pemasangan dihentikan dan situs lama tetap tayang.
+
+## Menjalankan di komputer sendiri
+
+Perlu [Node.js](https://nodejs.org) 22 atau lebih baru, tanpa paket tambahan.
 
 ```sh
-node undangan-digital/server.mjs
-node undangan-jualan/app/server.mjs
+node server.mjs          # http://localhost:4190
+node bangun-vercel.mjs   # menyusun folder dist/ seperti di Vercel
+node --test tes/server.test.mjs tes/vercel.test.mjs
 ```
-
-Di Mac, bisa juga klik dua kali `Mulai.command` di folder masing-masing.
-
-## Data
-
-Data undangan, tamu, dan ucapan disimpan di `undangan-digital/data/`. Folder itu dibuat otomatis saat pertama dijalankan dan sengaja tidak ikut ke GitHub. Cadangkan sendiri secara terpisah.
-
-Petunjuk lengkap ada di `PETUNJUK.md` pada tiap aplikasi.

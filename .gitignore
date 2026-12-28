@@ -1,4 +1,4 @@
-# Data tamu asli dan sandi admin: jangan pernah dikirim
+# Data dan rahasia: jangan pernah dikirim
 data/
 *.db
 *.db-shm
@@ -10,3 +10,5 @@ data/
 node_modules/
 .DS_Store
 .claude/
+dist/
+.vercel/
