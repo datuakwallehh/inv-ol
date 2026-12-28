@@ -145,7 +145,7 @@ function tulisPilihan() {
   try {
     const k = new URLSearchParams(); k.set('venue', s.venue);
     ['adat', 'bunga', 'waktu'].forEach((n) => { if (s[n]) k.set(n, s[n]); }); tambahK(k);
-    history.replaceState(null, '', `?${k}${location.hash}`);
+    history.replaceState(history.state, '', `?${k}${location.hash}`);
   } catch (e) { /* alamat tidak bisa diubah: tidak apa-apa */ }
 }
 function sinkronRadio() {
@@ -159,17 +159,16 @@ function sinkronRadio() {
 const panggung = $('panggung');
 let urut = 0;
 function atur(state) { panggung.dataset.state = state; }
-const dalamDemo = () => panggung.dataset.state.startsWith('demo');
 function tampilGambar() {
   const src = berkas(s.venue, s.adat, s.bunga, s.waktu);
   const r = ringkas();
   const adatTeks = s.adat ? `adat ${nama(P.adat, s.adat)}` : 'tanpa adat';
-  const alt = `Contoh pemandangan undangan: ${r.v}, ${adatTeks}, bunga ${nama(P.bunga, s.bunga)}, waktu ${nama(P.waktu, s.waktu)}. Pasangan dalam gambar hanya contoh.`;
+  const alt = `Contoh template undangan: ${r.v}, ${adatTeks}, bunga ${nama(P.bunga, s.bunga)}, waktu ${nama(P.waktu, s.waktu)}. Pasangan dalam gambar hanya contoh.`;
   $('gagalJudul').textContent = `Gambar ${r.v}, ${r.rinci.charAt(0).toLowerCase() + r.rinci.slice(1)} belum bisa dimuat.`;
   const aktif = panggung.querySelector('img.lapis.aktif');
   if (aktif && aktif.getAttribute('src') === src && panggung.dataset.state === 'siap') return;
   const saya = ++urut;
-  const timer = setTimeout(() => { if (saya === urut && !dalamDemo()) atur('memuat'); }, 200);
+  const timer = setTimeout(() => { if (saya === urut) atur('memuat'); }, 200);
   const baru = new Image();
   baru.className = 'lapis'; baru.width = 960; baru.height = 630; baru.alt = alt; baru.decoding = 'async';
   baru.onload = () => {
@@ -180,9 +179,9 @@ function tampilGambar() {
       baru.classList.add('aktif');
       panggung.querySelectorAll('img.lapis.aktif').forEach((l) => { if (l !== baru) { l.classList.remove('aktif'); setTimeout(() => l.remove(), 500); } });
     }));
-    if (!dalamDemo()) atur('siap');
+    atur('siap');
   };
-  baru.onerror = () => { if (saya !== urut) return; clearTimeout(timer); if (!dalamDemo()) atur('gambar-gagal'); };
+  baru.onerror = () => { if (saya !== urut) return; clearTimeout(timer); atur('gambar-gagal'); };
   baru.src = src;
 }
 function tampilGambarPaksa() {
@@ -193,7 +192,7 @@ function tampilGambarPaksa() {
 $('gambarAwal').addEventListener('error', () => atur('gambar-gagal'));
 
 /* ---- ubah pilihan ---- */
-function segarkan() { tutupDemo(true); sinkronRadio(); tulisPilihan(); tampilGambar(); if (tabV !== s.venue) { tabV = s.venue; bangunGaleri(); } else tandaiGaleri(); }
+function segarkan() { sinkronRadio(); tulisPilihan(); tampilGambar(); if (tabV !== s.venue) { tabV = s.venue; bangunGaleri(); } else tandaiGaleri(); }
 function ubah(kunci, nilai) {
   s[kunci] = nilai;
   segarkan();
@@ -217,7 +216,7 @@ $('acak').addEventListener('click', () => {
 /* geser jari pada gambar: pindah adat. Gulir tegak tetap berjalan. */
 let awal = null;
 panggung.style.touchAction = 'pan-y';
-panggung.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !dalamDemo()) awal = { x: e.clientX, y: e.clientY }; });
+panggung.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') awal = { x: e.clientX, y: e.clientY }; });
 panggung.addEventListener('pointerup', (e) => {
   if (!awal) return; const dx = e.clientX - awal.x, dy = e.clientY - awal.y; awal = null;
   if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) geser(dx < 0 ? 1 : -1);
@@ -225,8 +224,7 @@ panggung.addEventListener('pointerup', (e) => {
 panggung.addEventListener('pointercancel', () => { awal = null; });
 document.querySelector('[data-aksi=ulang-gambar]').addEventListener('click', tampilGambarPaksa);
 
-/* ---- demo 3D: satu saja, dimuat setelah diminta ---- */
-let iframe = null, batas = 0, lama = 0;
+/* ---- demo 3D: jendela dan formulirnya ada di isian.js ---- */
 const tambahK = (q) => { for (const k in K_AWAL) if (s.k[k] !== K_AWAL[k]) q.set(k, s.k[k]); };
 function urlDemo() {
   const q = new URLSearchParams();
@@ -234,67 +232,6 @@ function urlDemo() {
   tambahK(q);
   return `/adegan/?${q}`;
 }
-function bukaDemo() {
-  tutupDemo(true);
-  const r = ringkas();
-  iframe = document.createElement('iframe');
-  iframe.title = `Pemandangan 3D: ${r.v}, ${r.rinci.toLowerCase()}`;
-  iframe.width = 960; iframe.height = 630;
-  iframe.allow = 'fullscreen';
-  iframe.src = urlDemo();
-  $('demo').append(iframe);
-  atur('demo-memuat');
-  if (matchMedia('(max-width:899px)').matches) { panggung.classList.add('layar-penuh'); document.body.classList.add('kunci'); }
-  clearTimeout(batas); clearTimeout(lama);
-  $('lamaDemo').textContent = 'Tunggu sebentar.';
-  lama = setTimeout(() => { $('lamaDemo').textContent = 'Masih memuat. Di ponsel lama ini bisa lebih lama. Tekan Batal untuk kembali ke gambar.'; }, 8000);
-  batas = setTimeout(gagalDemo, 20000);
-  document.querySelector('.s-3d-memuat button').focus({ preventScroll: true });
-}
-function gagalDemo() {
-  clearTimeout(batas); clearTimeout(lama);
-  if (iframe) { iframe.remove(); iframe = null; }
-  atur('demo-gagal');
-  const b = document.querySelector('.s-3d-gagal button'); if (b) b.focus({ preventScroll: true });
-}
-function tutupDemo(diam) {
-  clearTimeout(batas); clearTimeout(lama);
-  const hidup = dalamDemo();
-  if (iframe) { iframe.remove(); iframe = null; }
-  panggung.classList.remove('layar-penuh'); document.body.classList.remove('kunci');
-  if (hidup) { atur('siap'); if (!diam) $('bukaDemo').focus(); tampilGambar(); }
-}
-$('bukaDemo').addEventListener('click', bukaDemo);
-$('tutupDemo').addEventListener('click', () => tutupDemo(false));
-panggung.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-aksi]'); if (!a) return;
-  if (a.dataset.aksi === 'tutup-demo') tutupDemo(false);
-  if (a.dataset.aksi === 'ulang-demo') bukaDemo();
-});
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && dalamDemo()) tutupDemo(false); });
-/* Escape juga berlaku saat fokus ada di dalam demo, kecuali sedang menutup dialog milik demo */
-function dengarDemo() {
-  try {
-    const w = iframe.contentWindow;
-    w.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !w.document.querySelector('dialog[open]')) { e.preventDefault(); tutupDemo(false); }
-    }, true);
-  } catch (err) { /* demo tidak bisa dijangkau: tombol Kembali ke gambar tetap ada */ }
-}
-addEventListener('message', (e) => {
-  const d = e.data;
-  if (!iframe || e.source !== iframe.contentWindow || e.origin !== location.origin || !d || d.jenis !== 'adegan') return;
-  if (d.keadaan === 'siap') {
-    clearTimeout(batas); clearTimeout(lama);
-    if (panggung.dataset.state !== 'demo-siap') dengarDemo();
-    atur('demo-siap');
-    $('kabar').textContent = 'Pemandangan 3D siap. Usap layar untuk berjalan, atau pakai tombol panah. Untuk keluar, tekan tombol Kembali ke gambar.';
-    const fokusDemo = () => { try { iframe.focus({ preventScroll: true }); } catch (err) { $('tutupDemo').focus({ preventScroll: true }); } };
-    fokusDemo();
-    setTimeout(() => { if (iframe && dalamDemo() && document.activeElement === document.body) fokusDemo(); }, 250);
-  }
-  if (d.keadaan === 'gagal') gagalDemo();
-});
 
 /* ---- pemesanan: tombol jujur soal kontak yang belum diisi ---- */
 const nomorWa = () => String(SETELAN.whatsapp || '').replace(/\D/g, '');
@@ -303,7 +240,7 @@ function pesanWa(paket) {
   const merek = SETELAN.merek ? ` ${SETELAN.merek}` : '';
   const rk = ringkasK(), mempelai = rk ? `\n\nKarakter mempelai:\nPria: ${rk.pria}\nWanita: ${rk.wanita}` : '';
   const baris = paket ? `\nPaket: ${paket}` : '';
-  return `Halo${merek}, saya tertarik dengan undangan pernikahan digital 3D.\n\nPemandangan yang saya pilih:\nTempat: ${r.v}\nAdat: ${s.adat ? nama(P.adat, s.adat) : 'Tanpa adat'}\nBunga: ${nama(P.bunga, s.bunga)}\nWaktu: ${nama(P.waktu, s.waktu)}${mempelai}${baris}\n\nMohon info cara memesannya. Terima kasih.`;
+  return `Halo${merek}, saya tertarik dengan undangan pernikahan digital 3D.\n\nTemplate yang saya pilih:\nTempat: ${r.v}\nAdat: ${s.adat ? nama(P.adat, s.adat) : 'Tanpa adat'}\nBunga: ${nama(P.bunga, s.bunga)}\nWaktu: ${nama(P.waktu, s.waktu)}${mempelai}${baris}\n\nMohon info cara memesannya. Terima kasih.`;
 }
 const urlWa = (paket) => `https://wa.me/${nomorWa()}?text=${encodeURIComponent(pesanWa(paket))}`;
 const KET_KOSONG = 'Nomor WhatsApp untuk memesan belum diisi pemilik halaman ini. Kamu tetap bisa menyalin pilihanmu.';
@@ -330,7 +267,7 @@ function bangunAksi(t, o) {
   if (catatan) t.append(catatan);
   if (o.salin) t.append(h('p', 'catatan-wa kabar-salin', '', { role: 'status' }));
   if (nomor && o.harga && !SETELAN.paket.length) t.append(h('p', 'catatan-wa', 'Harga belum ditampilkan di halaman ini. Tanyakan lewat WhatsApp.'));
-  if (o.kembali) t.append(h('a', 'tautan-kecil', 'Kembali ke pilihan', { href: '#pemandangan' }));
+  if (o.kembali) t.append(h('a', 'tautan-kecil', 'Kembali ke pilihan', { href: '#template' }));
 }
 // Lewat alamat http di Wi-Fi, navigator.clipboard tidak tersedia, jadi pakai cara lama.
 async function salinTeks(teks) {
@@ -351,7 +288,7 @@ document.addEventListener('click', async (e) => {
 });
 function bangunSemuaAksi() {
   const ada = !!nomorWa();
-  bangunAksi($('pesanPemilih'), { label: 'Pesan pemandangan ini', salin: 'tombol tombol-kecil' });
+  bangunAksi($('pesanPemilih'), { label: 'Pesan template ini', salin: 'tombol tombol-kecil' });
   bangunAksi($('pesanCara'), { label: 'Pesan lewat WhatsApp', utama: true, besar: true, salin: ada ? 'tombol' : 'tombol utama besar' });
   bangunAksi($('tempatPesan'), { label: 'Pesan lewat WhatsApp', utama: true, besar: true, salin: ada ? 'tombol' : 'tombol utama besar', kembali: true, harga: true });
   const kepala = $('pesanKepala');
@@ -413,7 +350,7 @@ function segarMempelai() {
   if (boneka) boneka.atur(s.adat, { pria: { kulit: butirK('kulitpria').warna, rambut: s.k.rambutpria }, wanita: { kulit: butirK('kulitwanita').warna, rambut: s.k.rambutwanita, kerudung: !!s.k.kerudung, warna: butirK('warna').warna || '' } });
 }
 function kabarK() { const r = ringkasK(); $('kabar').textContent = `Mempelai pria: ${r.pria}. Mempelai wanita: ${r.wanita}.`; }
-function ubahK(baru) { Object.assign(s.k, baru); tutupDemo(true); tulisPilihan(); kabarK(); }
+function ubahK(baru) { Object.assign(s.k, baru); tulisPilihan(); kabarK(); }
 function gagalBoneka() {
   boneka = null; $('boneka').dataset.state = 'gagal'; $('bonekaDepan').hidden = $('bonekaDekat').hidden = true;
   $('bonekaKabar').textContent = 'Gambar ini hanya contoh.'; $('busanaKet').textContent = 'Boneka 3D tidak bisa dibuka di perangkat ini. Pilihanmu tetap tersimpan.';
@@ -434,11 +371,11 @@ function siapkanMempelai() {
   $('bonekaDepan').addEventListener('click', () => boneka && boneka.depan());
   $('bonekaDekat').addEventListener('click', (e) => { const b = e.currentTarget, dekat = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', dekat); if (boneka) boneka.dekat(dekat); });
   $('kanvasBoneka').addEventListener('webglcontextlost', gagalBoneka);
-  $('demoMempelai').addEventListener('click', () => { document.querySelector('.pemilih__isi').scrollIntoView({ block: 'start' }); bukaDemo(); });
+  $('demoMempelai').addEventListener('click', () => { window.bukaJendela('undangan'); });
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); muatBoneka(); } }, { rootMargin: '500px' }).observe($('mempelai')); else muatBoneka();
 }
 
-/* ---- galeri 45 pemandangan utama ---- */
+/* ---- galeri 45 template utama ---- */
 let tabV = 'taman';
 function bangunGaleri() {
   $('tabVenue').innerHTML = P.venue.map((v) => `<button type="button" role="tab" id="tab-${v.kunci}" aria-selected="${v.kunci === tabV}" tabindex="${v.kunci === tabV ? 0 : -1}" data-v="${v.kunci}">${esc(v.nama)}</button>`).join('');
@@ -447,7 +384,7 @@ function bangunGaleri() {
   $('kisiGambar').setAttribute('aria-labelledby', `tab-${v.kunci}`);
   $('kisiGambar').innerHTML = URUTAN_ADAT.filter((k) => P.adat.some((a) => a.kunci === k)).map((k) => {
     const an = k ? nama(P.adat, k) : 'Tanpa adat';
-    const alt = `Contoh pemandangan undangan: ${v.nama}, ${k ? 'adat ' + an : 'tanpa adat'}, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.`;
+    const alt = `Contoh template undangan: ${v.nama}, ${k ? 'adat ' + an : 'tanpa adat'}, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.`;
     return `<button type="button" class="kartu-gambar" data-v="${v.kunci}" data-a="${k}" aria-pressed="false" aria-label="Lihat ${esc(v.nama)} ${k ? 'dengan adat ' + esc(an) : 'tanpa adat'} di atas"><span class="potong" style="--zum:${z};--asal:${asal}"><img src="${berkas(v.kunci, k)}" width="960" height="630" loading="lazy" decoding="async" alt="${esc(alt)}"></span><span class="nm" aria-hidden="true">${ikonCentang}${esc(an)}</span></button>`;
   }).join('');
   tandaiGaleri();
@@ -481,7 +418,7 @@ const SLIDE = [
 function infoSlide(sl) {
   const v = nama(P.venue, sl.v);
   const rinci = [sl.a ? `Adat ${nama(P.adat, sl.a)}` : '', sl.b ? `Bunga ${nama(P.bunga, sl.b)}` : '', sl.w ? nama(P.waktu, sl.w) : ''].filter(Boolean).map((x, i) => (i ? x.charAt(0).toLowerCase() + x.slice(1) : x)).join(', ');
-  const alt = `Contoh pemandangan undangan: ${v}, ${rinci.charAt(0).toLowerCase() + rinci.slice(1)}. Pasangan dalam gambar hanya contoh.`;
+  const alt = `Contoh template undangan: ${v}, ${rinci.charAt(0).toLowerCase() + rinci.slice(1)}. Pasangan dalam gambar hanya contoh.`;
   return { src: berkas(sl.v, sl.a, sl.b, sl.w), v, rinci, alt };
 }
 const hero = { lapis: [$('heroA'), $('heroB')], aktif: 0, i: 0, timer: 0, muat: false, jeda: false, tampak: true };
@@ -567,6 +504,8 @@ addEventListener('resize', ukur);
 
 /* ---- mulai ---- */
 (function mulai() {
+  /* tautan lama memakai #pemandangan */
+  if (location.hash === '#pemandangan') location.replace('#template');
   const q = new URLSearchParams(location.search);
   const v = q.get('venue'), a = q.get('adat');
   if (BAWAAN.venue.some((x) => x.kunci === v)) s.venue = v;

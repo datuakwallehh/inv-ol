@@ -5,14 +5,14 @@ Halaman ini berjalan di komputer Anda sendiri. Belum ada yang diterbitkan ke int
 ## Menyalakan
 
 1. Pasang Node.js (versi LTS) dari https://nodejs.org kalau belum ada.
-2. Klik dua kali **Mulai.command**. Browser terbuka sendiri di `http://127.0.0.1:4190/`.
+2. Klik dua kali **Mulai.command**. Browser terbuka sendiri di `http://127.0.0.1:4200/`.
    - Jika macOS menolak karena berkas dari luar: klik kanan Mulai.command, pilih **Buka**, lalu **Buka** lagi.
    - Jika tidak bisa diklik dua kali, buka Terminal di folder ini lalu ketik `node server.mjs`.
 3. Biarkan jendela hitam tetap terbuka selama halaman dipakai. Untuk mematikan, tekan **Ctrl+C** atau tutup jendelanya.
 
 Supaya HP di Wi-Fi yang sama bisa membuka: klik dua kali **Mulai-WiFi.command**, lalu buka alamat yang tertulis di jendelanya. Siapa pun di Wi-Fi itu yang tahu alamatnya bisa melihat halaman. Untuk kembali ke komputer ini saja, matikan lalu pakai **Mulai.command**.
 
-Port lain (bila 4190 terpakai): `PORT=4200 node server.mjs`. Port 4173 tidak boleh dipakai karena milik undangan asli.
+Port lain (bila 4200 terpakai): `PORT=4300 node server.mjs`. Jangan pakai port 4190, karena Safari dan iPhone memblokirnya. Port 4173 tidak boleh dipakai karena milik undangan asli.
 
 ## Mengisi harga, nomor WhatsApp, dan nama merek
 
@@ -70,7 +70,7 @@ Semua tulisan memakai tanda kutip ganda `"..."`, dipisah koma, dan tidak ada kom
 
 Server tidak berhenti. Nilai yang salah diabaikan, dan alasannya ditulis di jendela hitam yang tadi dibuka, diawali `[setelan]`. Contoh: nomor yang bukan nomor seluler Indonesia akan dikosongkan, sedangkan JSON yang rusak (lupa koma atau kutip) membuat setelan terakhir yang benar tetap dipakai.
 
-Untuk memastikan hasilnya, buka `http://127.0.0.1:4190/api/setelan`.
+Untuk memastikan hasilnya, buka `http://127.0.0.1:4200/api/setelan`.
 
 ## Pesanan
 

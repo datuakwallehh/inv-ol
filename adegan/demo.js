@@ -1,5 +1,6 @@
 // demo.js - demo 3D statis untuk halaman jualan. Tanpa login, tanpa database.
 // Membuat window.UNDANGAN dari alamat (?venue=&adat=&bunga=&waktu=, serta karakter mempelai: &kulitpria=&rambutpria=&kulitwanita=&rambutwanita=&kerudung=&warna=) dalam mode pratinjau,
+// atau memakai isian pengunjung bila dibuka dari jendela "Isi data" di halaman jualan (window.HASIL_DEMO milik halaman induk),
 // memberi kabar siap atau gagal ke halaman induk, dan memastikan tidak ada jawaban atau ucapan yang dikirim.
 (() => {
   const q = new URLSearchParams(location.search);
@@ -24,23 +25,31 @@
     venue, adat: ambil('adat', ADAT), bunga: ambil('bunga', BUNGA), waktu: ambil('waktu', WAKTU), karakter,
     contoh: true, pratinjau: true, dasar: location.origin + '/adegan/contoh', tamu: { nama: 'Sahabat' },
     mempelai: { pria: { panggilan: 'Raka' }, wanita: { panggilan: 'Nadia' }, pembuka: 'Ini undangan contoh. Pasangan dan acaranya hanya karangan untuk memperlihatkan tampilan.', foto: '' },
-    bacaan: [], judulDoa: 'Doa',
+    bacaan: [], agama: '', judulDoa: 'Doa',
     acara: { judul: 'Pernikahan Raka dan Nadia', mulai: mulai.toISOString(), selesai: selesai.toISOString(), adaSelesai: false, zona: 'Asia/Jakarta', labelZona: 'WIB', tempat: 'Nama Tempat Acara', alamat: '', peta: '' },
     rundown: [{ jam: '15.00', judul: 'Tamu tiba', ket: '' }, { jam: '15.30', judul: 'Acara dimulai', ket: '' }, { jam: '17.00', judul: 'Makan bersama', ket: '' }, { jam: '18.30', judul: 'Foto bersama', ket: '' }],
     galeri: [], rsvp: { maksTamu: 2 }, hadiah: { pesan: 'Bagian ini contoh. Di undangan sungguhan, nomor rekening mempelai tampil di sini.', rekening: [], alamatKirim: '' }, cerita: [], musik: '',
     percakapan: { mempelai: ['Selamat datang, {tamu}! Silakan jalan-jalan dulu.', SAPA[0], 'Ini undangan contoh, jadi semua isinya karangan.', 'Nyalakan semua lenteranya, ya. Ada kejutan kecil.'], sapaTamu: venue === 'gedung' ? 'Halo, Pak Surya!' : 'Sore, Pak Surya!', pakSurya: SAPA[1], mbakRani: 'Selamat datang! Kalau bingung, tanya saya, ya.' },
   };
 
-  // Tidak ada yang dikirim ke server: tanda terima dan daftar ucapan dijawab dari sini.
-  const asli = window.fetch.bind(window);
-  window.fetch = (u, o) => (String(u).startsWith(window.UNDANGAN.dasar) ? Promise.resolve(new Response(JSON.stringify({ semua: [] }), { headers: { 'Content-Type': 'application/json' } })) : asli(u, o));
+  // Isian dari halaman induk. Hanya halaman di situs yang sama yang bisa dibaca, selain itu contoh di atas yang dipakai.
+  let dariForm = false;
+  try { const H = window.parent !== window && window.parent.HASIL_DEMO?.(); if (H) { window.UNDANGAN = { ...JSON.parse(JSON.stringify(H)), pratinjau: true, dasar: window.UNDANGAN.dasar }; dariForm = window.MUSIK_DEMO = true; } } catch { /* tetap memakai contoh */ }
+
+  // Tidak ada yang dikirim ke server: tanda terima dan daftar ucapan dijawab dari sini dan hilang saat demo ditutup.
+  const asli = window.fetch.bind(window); let saya = null;
+  window.fetch = (u, o) => {
+    if (!String(u).startsWith(window.UNDANGAN.dasar)) return asli(u, o);
+    if (o?.method === 'POST') { const d = JSON.parse(o.body); saya = { hadir: d.hadir, jumlah: d.jumlah, pesan: d.pesan, nama: window.UNDANGAN.tamu.nama, waktu: new Date().toISOString() }; }
+    return Promise.resolve(new Response(JSON.stringify({ saya, semua: saya?.pesan ? [saya] : [] }), { headers: { 'Content-Type': 'application/json' } }));
+  };
 
   // Kabar ke halaman induk
   let keadaan = '';
   const kabari = (k) => { if (keadaan || window.parent === window) return; keadaan = k; window.parent.postMessage({ jenis: 'adegan', keadaan: k }, location.origin); };
   addEventListener('DOMContentLoaded', () => {
     const $ = (s) => document.querySelector(s), tombol = $('#bMasuk');
-    $('#formMasuk').insertBefore(Object.assign(document.createElement('p'), { id: 'catatanDemo', textContent: 'Ini undangan contoh. Nama, acara, dan isinya karangan, dan tidak ada jawaban yang dikirim.' }), tombol);
+    if (!dariForm) $('#formMasuk').insertBefore(Object.assign(document.createElement('p'), { id: 'catatanDemo', textContent: 'Ini undangan contoh. Nama, acara, dan isinya karangan, dan tidak ada jawaban yang dikirim.' }), tombol);
     const periksa = () => {
       if ($('#main').hidden || $('#polos').open) kabari('gagal');
       else if (!tombol.disabled || !$('#main2').inert) kabari('siap');
@@ -52,11 +61,6 @@
     // Formulir kehadiran: tidak dikirim, hanya diberi tahu bahwa ini contoh.
     const catatan = () => { const f = document.querySelector('form.rsvp'); if (f && !f.dataset.contoh) { f.dataset.contoh = '1'; f.prepend(Object.assign(document.createElement('p'), { className: 'contoh', textContent: 'Contoh saja: jawaban dan ucapan yang kamu tulis di sini tidak dikirim ke mana pun.' })); } };
     new MutationObserver(catatan).observe($('#isiLembar'), { childList: true, subtree: true });
-    document.addEventListener('submit', (e) => {
-      if (!e.target.matches('form.rsvp')) return;
-      e.preventDefault(); e.stopImmediatePropagation();
-      const w = e.target.querySelector('.salah'); w.textContent = 'Ini contoh, jadi jawabanmu tidak dikirim. Di undangan sungguhan, tombol ini menyimpan jawaban untuk mempelai.';
-    }, true);
   });
   addEventListener('error', () => { if (!keadaan && document.readyState !== 'loading' && document.querySelector('#main')?.hidden) kabari('gagal'); });
 })();

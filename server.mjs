@@ -11,7 +11,7 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const WIFI = process.env.WIFI === '1';
 const HOST = WIFI ? '0.0.0.0' : '127.0.0.1';
 const JARINGAN_RUMAH = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
-const PORT_BAWAAN = 4190;
+const PORT_BAWAAN = 4200; // jangan 4190: Safari dan iPhone memblokir port itu
 const PORT_TERLARANG = 4173; // undangan asli, jangan disentuh
 
 // Folder dan berkas setelan. Bisa diganti lewat variabel lingkungan (dipakai tes).

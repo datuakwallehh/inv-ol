@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Undangan pernikahan digital 3D yang bisa dijelajahi</title>
-<meta name="description" content="Undangan pernikahan 3D yang bisa dijelajahi tamu. Pilih tempat, adat, bunga, waktu, dan karakter mempelai, lihat pemandangannya, lalu pesan.">
+<meta name="description" content="Undangan pernikahan 3D yang bisa dijelajahi tamu. Pilih tempat, adat, bunga, waktu, dan karakter mempelai, lihat templatenya, coba isi dengan data kalian, lalu pesan.">
 <meta name="theme-color" content="#12332f">
 <link rel="icon" href="data:,">
 <link rel="preload" href="font/young-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,15 +12,17 @@
 <link rel="preload" href="/adegan/gambar/kebun-minang.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="gaya.css">
 <script src="app.js" defer></script>
+<script src="isian.js" defer></script>
 </head>
 <body>
 <a class="lewati" href="#isi">Lompat ke isi halaman</a>
-<noscript><p class="noscript">Halaman ini perlu JavaScript untuk menampilkan pilihan pemandangan. Aktifkan JavaScript di browser, lalu muat ulang.</p></noscript>
+<noscript><p class="noscript">Halaman ini perlu JavaScript untuk menampilkan pilihan template. Aktifkan JavaScript di browser, lalu muat ulang.</p></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-bawah" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-silang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-centang" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -29,7 +31,7 @@
   <div class="wadah">
     <a class="merek" href="#" id="merek">Undangan Digital 3D</a>
     <nav class="menu" aria-label="Bagian halaman">
-      <a href="#pemandangan">Pemandangan</a>
+      <a href="#template">Template</a>
       <a href="#mempelai" id="menuMempelai" hidden>Mempelai</a>
       <a href="#semua">Semua pilihan</a>
       <a href="#fitur">Fitur</a>
@@ -46,16 +48,16 @@
     <div class="wadah">
       <div class="isi">
         <h1 id="j-pembuka">Undangan pernikahan yang bisa dijelajahi tamu</h1>
-        <p>Tamu berjalan di tempat acara berbentuk 3D, membuka isi undangan satu per satu, lalu mengirim ucapan. Pilih pemandangannya di bawah, lihat langsung, lalu pesan.</p>
-        <p class="angka"><b>45</b> pemandangan utama. Dengan bunga dan waktu, <b>945</b> pemandangan.</p>
+        <p>Tamu berjalan di tempat acara berbentuk 3D, membuka isi undangan satu per satu, lalu mengirim ucapan. Pilih templatenya di bawah, coba isi dengan data kalian, lalu pesan.</p>
+        <p class="angka">3 tempat, 15 pilihan adat, 7 bunga, 3 suasana waktu. Bebas dipadukan jadi <b>945</b> tampilan.</p>
         <div class="aksi">
-          <a class="tombol utama besar" href="#pemandangan">Pilih pemandangan</a>
+          <a class="tombol utama besar" href="#template">Pilih template</a>
           <a class="tombol besar" href="#pesan" id="pesanPembuka">Pesan</a>
         </div>
       </div>
       <figure id="heroFig">
         <div class="bingkai" id="bingkai">
-          <img class="aktif" id="heroA" src="/adegan/gambar/kebun-minang.webp" width="960" height="630" fetchpriority="high" decoding="async" alt="Contoh pemandangan undangan: Pesta kebun, adat Minangkabau, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.">
+          <img class="aktif" id="heroA" src="/adegan/gambar/kebun-minang.webp" width="960" height="630" fetchpriority="high" decoding="async" alt="Contoh template undangan: Pesta kebun, adat Minangkabau, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.">
           <img id="heroB" width="960" height="630" decoding="async" alt="" aria-hidden="true">
         </div>
         <figcaption class="papan"><b id="heroNama">Pesta kebun</b><span id="heroRinci">Adat Minangkabau</span></figcaption>
@@ -64,46 +66,27 @@
     </div>
   </section>
 
-  <!-- 2b. Pemilih pemandangan -->
-  <section class="pemilih gelap" id="pemandangan" aria-labelledby="j-pemilih">
+  <!-- 2b. Pemilih template -->
+  <section class="pemilih gelap" id="template" aria-labelledby="j-pemilih">
     <div class="wadah">
       <div class="pemilih__kepala">
-        <h2 id="j-pemilih">Pilih pemandangan pernikahanmu</h2>
-        <p>Ganti pilihan, gambar ikut berubah. Ingin masuk dan berjalan di dalamnya? Tekan Jelajahi dalam 3D.</p>
+        <h2 id="j-pemilih">Pilih template undanganmu</h2>
+        <p>Ganti pilihan, gambar ikut berubah. Tekan Buka demo untuk menjelajahi undangannya, lalu isi dengan data kalian untuk melihat hasil jadinya.</p>
       </div>
 
       <div class="pemilih__isi">
         <div class="pemilih__kolom">
           <div class="panggung-luar">
             <div class="panggung" id="panggung" data-state="siap">
-              <img class="lapis aktif" id="gambarAwal" src="/adegan/gambar/taman-tanpa.webp" width="960" height="630" decoding="async" alt="Contoh pemandangan undangan: Taman kolam, tanpa adat, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.">
+              <img class="lapis aktif" id="gambarAwal" src="/adegan/gambar/taman-tanpa.webp" width="960" height="630" decoding="async" alt="Contoh template undangan: Taman kolam, tanpa adat, bunga Putih klasik, waktu Senja. Pasangan dalam gambar hanya contoh.">
               <button class="ikonbtn sebelum" type="button" id="sebelum" aria-label="Adat sebelumnya"><svg aria-hidden="true"><use href="#i-kiri"/></svg></button>
               <button class="ikonbtn sesudah" type="button" id="sesudah" aria-label="Adat berikutnya"><svg aria-hidden="true"><use href="#i-kanan"/></svg></button>
 
-              <div class="demo" id="demo"></div>
-              <button class="tutup-demo" type="button" id="tutupDemo">Kembali ke gambar</button>
-              <p class="petunjuk-gerak"><span>Usap atau ketuk tanah untuk berjalan<span class="panah">, atau pakai tombol panah</span>.</span></p>
-
-              <div class="selubung s-memuat" role="status"><div class="papan"><i aria-hidden="true"></i><span>Memuat pemandangan</span></div></div>
+              <div class="selubung s-memuat" role="status"><div class="papan"><i aria-hidden="true"></i><span>Memuat template</span></div></div>
               <div class="selubung s-gambar-gagal">
                 <h3 id="gagalJudul">Gambar belum bisa dimuat.</h3>
-                <p>Kamu masih bisa mencoba Jelajahi dalam 3D.</p>
+                <p>Kamu masih bisa mencoba Buka demo.</p>
                 <div class="baris"><button class="tombol utama" type="button" data-aksi="ulang-gambar">Muat ulang gambar</button></div>
-              </div>
-              <div class="selubung s-3d-memuat" role="status">
-                <h3>Menyiapkan pemandangan 3D</h3>
-                <div class="garis" aria-hidden="true"></div>
-                <p id="lamaDemo">Tunggu sebentar.</p>
-                <div class="baris"><button class="tombol" type="button" data-aksi="tutup-demo">Batal</button></div>
-              </div>
-              <div class="selubung s-3d-gagal" role="alert">
-                <h3>3D tidak bisa dibuka di perangkat ini</h3>
-                <p>Gambar pemandangannya tetap bisa dilihat, dan pilihanmu tetap bisa dikirim lewat tombol Pesan.</p>
-                <div class="baris">
-                  <button class="tombol utama" type="button" data-aksi="ulang-demo">Coba lagi</button>
-                  <button class="tombol" type="button" data-aksi="tutup-demo">Kembali ke gambar</button>
-                  <a class="tombol" id="tabBaru" href="/adegan/" target="_blank" rel="noopener">Buka di tab baru</a>
-                </div>
               </div>
             </div>
           </div>
@@ -111,16 +94,19 @@
 
           <div class="bar" id="bar">
             <div class="papan" id="papan"><b id="papanJudul">Taman kolam</b><span id="papanRinci">Tanpa adat</span></div>
-            <button class="tombol utama" type="button" id="bukaDemo">Jelajahi dalam 3D</button>
+            <button class="tombol utama" type="button" id="bukaDemo">Buka demo</button>
           </div>
-          <p class="bantu-demo">Demo memakai nama contoh, Raka &amp; Nadia. Dimuat setelah kamu menekan tombol, jadi halaman ini tetap ringan.</p>
+          <div class="coba-isi">
+            <button class="tombol" type="button" id="bukaIsian">Isi dengan data kalian</button>
+            <p>Coba formulirnya dan lihat undangan jadinya. Isianmu hanya tersimpan di perangkat ini.</p>
+          </div>
           <div class="pesan-pemilih" id="pesanPemilih"></div>
           <p class="sr" id="kabar" role="status"></p>
         </div>
 
-        <form class="kontrol" id="kontrol" aria-label="Pilihan pemandangan">
+        <form class="kontrol" id="kontrol" aria-label="Pilihan template">
           <div id="tempatBanner"></div>
-          <button class="tombol acak" type="button" id="acak">Acak pemandangan</button>
+          <button class="tombol acak" type="button" id="acak">Acak template</button>
 
           <fieldset>
             <legend>Tempat</legend>
@@ -190,24 +176,24 @@
             <fieldset><legend>Model rambut</legend><div class="opsi-set" data-k="rambutwanita"></div></fieldset>
           </div>
           <div class="mempelai__aksi">
-            <button class="tombol utama" type="button" id="demoMempelai">Jelajahi dalam 3D bersama mereka</button>
-            <p>Pasangan di gambar pemandangan hanya contoh dan sengaja dibuat beragam. Karakter pilihanmu tampil di boneka ini dan di Jelajahi dalam 3D, dan ikut tertulis saat kamu memesan.</p>
+            <button class="tombol utama" type="button" id="demoMempelai">Buka demo bersama mereka</button>
+            <p>Pasangan di gambar template hanya contoh dan sengaja dibuat beragam. Karakter pilihanmu tampil di boneka ini dan di demo, dan ikut tertulis saat kamu memesan.</p>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 3. 45 pemandangan utama -->
+  <!-- 3. 45 template utama -->
   <section class="semua" id="semua" aria-labelledby="j-semua">
     <div class="wadah">
       <div class="semua__kepala">
-        <h2 id="j-semua">45 pemandangan utama</h2>
+        <h2 id="j-semua">45 template utama</h2>
         <p>Tiga tempat, masing-masing dengan 14 adat dan satu versi tanpa adat. Tekan satu gambar untuk melihatnya lebih besar di atas.</p>
       </div>
       <div class="tab" role="tablist" aria-label="Tempat" id="tabVenue"></div>
       <div class="kisi-gambar" id="kisiGambar" role="tabpanel"></div>
-      <p class="semua__penutup">Itu baru 45. Dengan 7 pilihan bunga dan 3 waktu, totalnya 945 pemandangan. Semuanya bisa kamu lihat di pemilih di atas.</p>
+      <p class="semua__penutup">Itu baru paduan tempat dan adat. Dengan 7 bunga dan 3 suasana waktu, jadinya 945 tampilan. Semuanya bisa kamu lihat di pemilih di atas.</p>
     </div>
   </section>
 
@@ -219,10 +205,10 @@
       <p class="geser">Geser ke samping untuk melihat ketiga langkah.</p>
       <ol class="langkah" tabindex="0" aria-label="Tiga langkah tamu menjelajah, geser ke samping untuk melihat semuanya">
         <li>
-          <img class="layar" src="/gambar/layar-pembuka.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Layar pembuka undangan contoh: pelaminan di pesta kebun, nama tamu Sahabat, nama Raka &amp; Nadia, tanggal Sabtu 12 Juni 2027, pilihan tiga tokoh, dan tombol Masuk ke kebun.">
+          <img class="layar" src="/gambar/layar-pembuka.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Layar pembuka undangan contoh: pelaminan di pesta kebun, nama tamu Sahabat, nama Raka &amp; Nadia, tanggal Sabtu 12 Juni 2027, gambar tokoh tamu dengan pilihan pria atau wanita serta tombol atur kulit dan rambut, dan tombol Masuk ke kebun.">
           <span class="no" aria-hidden="true">1</span>
-          <h3>Masuk dan pilih tokoh</h3>
-          <p>Tamu menulis namanya, atau langsung disapa bila tautannya dibuat khusus untuknya. Lalu ia memilih tokoh: rambut pendek, rambut disanggul, atau berhijab.</p>
+          <h3>Masuk dan atur tokoh</h3>
+          <p>Tamu menulis namanya, atau langsung disapa bila tautannya dibuat khusus untuknya. Lalu ia mengatur tokohnya sendiri: pria atau wanita, warna kulit, model rambut, kerudung, dan warna batiknya.</p>
         </li>
         <li>
           <img class="layar" src="/gambar/layar-jalan.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Tokoh tamu berjalan di jembatan kayu menuju pelaminan di Taman kolam, dengan lentera bertanda Hadiah, Susunan acara, dan Tanggal dan lokasi di sepanjang jalan.">
@@ -231,13 +217,13 @@
           <p>Usap layar atau ketuk tanah untuk berjalan. Di komputer pakai tombol panah. Ada tujuh lentera, dan tiap lentera menyimpan satu isi undangan.</p>
         </li>
         <li>
-          <img class="layar" src="/gambar/layar-panel.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Panel Kehadiran dan ucapan terbuka di atas pemandangan gedung: tiga pilihan Ya hadir, Belum pasti, Tidak bisa, kolom ucapan, dan tombol Kirim.">
+          <img class="layar" src="/gambar/layar-panel.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Panel Kehadiran dan ucapan terbuka di atas template Gedung: tiga pilihan Ya hadir, Belum pasti, Tidak bisa, kolom ucapan, dan tombol Kirim.">
           <span class="no" aria-hidden="true">3</span>
           <h3>Buka isi, lalu jawab</h3>
           <p>Tamu melihat tanggal dan lokasi, susunan acara, galeri, photobox, hadiah, dan mengirim kehadiran serta ucapan. Buru-buru? Daftar isi membuka semuanya tanpa berjalan.</p>
         </li>
       </ol>
-      <a class="tombol" href="#pemandangan">Coba sendiri di atas</a>
+      <a class="tombol" href="#template">Coba sendiri di atas</a>
     </div>
   </section>
 
@@ -280,7 +266,7 @@
         <div><dt>Tanggal dan lokasi</dt><dd>Tanggal, jam, hitung mundur, tombol peta, salin alamat, dan simpan ke kalender.</dd></div>
         <div><dt>Susunan acara</dt><dd>Jadwal acara per jam.</dd></div>
         <div><dt>Bacaan dan doa</dt><dd>Bacaan sesuai agama mempelai: Islam, Kristen, Katolik, Hindu, Buddha, atau Khonghucu. Teksnya bisa diubah. Semuanya tampil sebagai tulisan, tanpa suara.</dd></div>
-        <div><dt>Galeri</dt><dd>Foto-foto mempelai yang bisa dibuka satu per satu. Bila belum ada foto, tampil gambar dari pemandangan 3D.</dd></div>
+        <div><dt>Galeri</dt><dd>Foto-foto mempelai yang bisa dibuka satu per satu. Bila belum ada foto, tampil gambar dari template 3D.</dd></div>
         <div><dt>Photobox</dt><dd>Tiga foto dengan hitung mundur dari kamera, atau pilih dari galeri ponsel. Hasilnya berbentuk strip dengan nama dan tanggal, dan bisa disimpan. Foto diproses di perangkat dan tidak dikirim ke mana pun.</dd></div>
         <div><dt>Kehadiran dan ucapan</dt><dd>Tamu menjawab hadir, belum pasti, atau tidak bisa, menulis jumlah yang datang, dan meninggalkan ucapan.</dd></div>
         <div><dt>Musik</dt><dd>Musik kotak musik yang dimainkan langsung di perangkat, tanpa file audio. Menyala saat tamu menekan tombol masuk, bisa dimatikan kapan saja.</dd></div>
@@ -329,7 +315,7 @@
         <ol>
           <li>
             <span class="no" aria-hidden="true">1</span>
-            <h3>Pilih pemandangan</h3>
+            <h3>Pilih template</h3>
             <p>Atur tempat, adat, bunga, waktu, dan karakter mempelai sampai cocok.</p>
           </li>
           <li>
@@ -410,5 +396,40 @@
     <p>Nama, tanggal, dan foto pada contoh di halaman ini hanya contoh.</p>
   </div>
 </footer>
+<!-- Jendela demo: undangan sungguhan di kanan, formulir coba di kiri. Di ponsel bergantian lewat dua tab. -->
+<dialog class="jendela" id="jendela" aria-labelledby="jendelaJudul" data-lihat="undangan" data-ukuran="hp">
+  <header class="jendela__kepala">
+    <div class="jendela__nama"><h2 id="jendelaJudul">Taman kolam</h2><p id="jendelaRinci">Tanpa adat</p></div>
+    <div class="jendela__pilih tab-jendela" role="group" aria-label="Yang ditampilkan">
+      <button type="button" data-lihat="isi" aria-pressed="false">Isi data</button>
+      <button type="button" data-lihat="undangan" aria-pressed="true">Undangan</button>
+    </div>
+    <div class="jendela__pilih ukuran" role="group" aria-label="Ukuran layar tamu">
+      <button type="button" data-ukuran="hp" aria-pressed="true">HP</button>
+      <button type="button" data-ukuran="laptop" aria-pressed="false">Laptop</button>
+    </div>
+    <button class="ikonbtn" type="button" id="tutupJendela" aria-label="Tutup demo"><svg aria-hidden="true"><use href="#i-silang"/></svg></button>
+  </header>
+  <div class="jendela__isi">
+    <form class="isian" id="isian" aria-label="Isi undangan" novalidate>
+      <div class="isian__gulir" id="isianGulir"><p class="isian__muat">Memuat formulir</p></div>
+      <div class="isian__bawah"><p id="isianKabar" role="status"></p><button class="tombol utama" id="tampilkan">Lihat hasilnya</button></div>
+    </form>
+    <div class="tayang" id="tayang" data-state="memuat">
+      <div class="layar-tamu" id="layarTamu"></div>
+      <div class="tayang__kabar tayang__memuat" role="status">
+        <h3>Menyiapkan undangan</h3>
+        <div class="garis" aria-hidden="true"></div>
+        <p id="lamaDemo">Tunggu sebentar.</p>
+      </div>
+      <div class="tayang__kabar tayang__gagal" role="alert">
+        <h3>3D tidak bisa dibuka di perangkat ini</h3>
+        <p>Gambar templatenya tetap bisa dilihat, dan pilihanmu tetap bisa dikirim lewat tombol Pesan.</p>
+        <div class="baris"><button class="tombol utama" type="button" id="ulangDemo">Coba lagi</button><a class="tombol" id="tabBaru" href="/adegan/" target="_blank" rel="noopener">Buka contohnya di tab baru</a></div>
+      </div>
+    </div>
+  </div>
+  <p class="sr" id="jendelaKabar" role="status"></p>
+</dialog>
 </body>
 </html>

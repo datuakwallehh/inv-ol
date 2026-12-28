@@ -21,7 +21,7 @@ Kalau isinya salah ketik (kurang koma atau tanda kutip), pemasangan dihentikan d
 Perlu [Node.js](https://nodejs.org) 22 atau lebih baru, tanpa paket tambahan.
 
 ```sh
-node server.mjs          # http://localhost:4190
+node server.mjs          # http://localhost:4200
 node bangun-vercel.mjs   # menyusun folder dist/ seperti di Vercel
 node --test tes/server.test.mjs tes/vercel.test.mjs
 ```

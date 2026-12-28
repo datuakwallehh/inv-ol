@@ -9,7 +9,7 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
-PORT="${PORT:-4190}"
+PORT="${PORT:-4200}"
 export PORT
 ( sleep 1.5; open "http://127.0.0.1:${PORT}/" ) &
 
